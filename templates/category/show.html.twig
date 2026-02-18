@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégorie — {{ category.name }}{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <h1><i class="fas fa-layer-group"></i> {{ category.name }}</h1>
+        <div>
+            <a href="{{ path('category_edit', {id: category.id}) }}" class="btn btn-sm btn-warning"><i class="fas fa-pen"></i> Modifier</a>
+            <a href="{{ path('category_index') }}" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-left"></i> Retour</a>
+        </div>
+    </div>
+
+    <div class="card">
+        {% if category.image %}
+            <div class="detail-image">
+                <img src="{{ asset('uploads/categories/' ~ category.image) }}" alt="{{ category.name }}" class="img-detail">
+            </div>
+        {% endif %}
+        <div class="detail-grid">
+            <div class="detail-label">ID</div>
+            <div class="detail-value">{{ category.id }}</div>
+
+            <div class="detail-label">Nom</div>
+            <div class="detail-value">{{ category.name }}</div>
+
+            <div class="detail-label">Description</div>
+            <div class="detail-value">{{ category.description|default('—') }}</div>
+
+            <div class="detail-label">Nombre de produits</div>
+            <div class="detail-value"><span class="badge badge-green">{{ category.products|length }}</span></div>
+        </div>
+    </div>
+
+    {% if category.products|length > 0 %}
+        <div class="card">
+            <div class="card-header">Produits dans cette catégorie</div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Prix (TND)</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in category.products %}
+                        <tr>
+                            <td><a href="{{ path('product_show', {id: product.id}) }}">{{ product.name }}</a></td>
+                            <td><span class="price-tag">{{ product.price|number_format(3, '.', ' ') }}</span></td>
+                            <td>
+                                <span class="{{ product.stockQuantity < 10 ? 'stock-low' : 'stock-ok' }}">
+                                    {{ product.stockQuantity }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produit — {{ product.name }}{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <h1><i class="fas fa-leaf"></i> {{ product.name }}</h1>
+        <div>
+            <a href="{{ path('product_edit', {id: product.id}) }}" class="btn btn-sm btn-warning"><i class="fas fa-pen"></i> Modifier</a>
+            <a href="{{ path('product_index') }}" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-left"></i> Retour</a>
+        </div>
+    </div>
+
+    <div class="card">
+        {% if product.image %}
+            <div class="detail-image">
+                <img src="{{ asset('uploads/products/' ~ product.image) }}" alt="{{ product.name }}" class="img-detail">
+            </div>
+        {% endif %}
+        <div class="detail-grid">
+            <div class="detail-label">ID</div>
+            <div class="detail-value">{{ product.id }}</div>
+
+            <div class="detail-label">Nom</div>
+            <div class="detail-value">{{ product.name }}</div>
+
+            <div class="detail-label">Description</div>
+            <div class="detail-value">{{ product.description|default('—') }}</div>
+
+            <div class="detail-label">Prix (TND)</div>
+            <div class="detail-value"><span class="price-tag">{{ product.price|number_format(3, '.', ' ') }} TND</span></div>
+
+            <div class="detail-label">Quantité en stock</div>
+            <div class="detail-value">
+                <span class="{{ product.stockQuantity < 10 ? 'stock-low' : 'stock-ok' }}">
+                    {{ product.stockQuantity }}
+                </span>
+            </div>
+
+            <div class="detail-label">Catégorie</div>
+            <div class="detail-value">
+                <a href="{{ path('category_show', {id: product.category.id}) }}">
+                    <span class="badge badge-green">{{ product.category.name }}</span>
+                </a>
+            </div>
+
+            <div class="detail-label">Fournisseur</div>
+            <div class="detail-value">
+                <a href="{{ path('supplier_show', {id: product.supplier.id}) }}"><i class="fas fa-truck" style="margin-right:4px;opacity:0.5;"></i>{{ product.supplier.name }}</a>
+            </div>
+
+            <div class="detail-label">Date de création</div>
+            <div class="detail-value"><i class="fas fa-calendar" style="margin-right:6px;opacity:0.4;"></i>{{ product.createdAt|date('d/m/Y H:i') }}</div>
+        </div>
+    </div>
+{% endblock %}

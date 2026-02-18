@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Fournisseur — {{ supplier.name }}{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <h1><i class="fas fa-truck"></i> {{ supplier.name }}</h1>
+        <div>
+            <a href="{{ path('supplier_edit', {id: supplier.id}) }}" class="btn btn-sm btn-warning"><i class="fas fa-pen"></i> Modifier</a>
+            <a href="{{ path('supplier_index') }}" class="btn btn-sm btn-secondary"><i class="fas fa-arrow-left"></i> Retour</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="detail-grid">
+            <div class="detail-label">ID</div>
+            <div class="detail-value">{{ supplier.id }}</div>
+
+            <div class="detail-label">Nom</div>
+            <div class="detail-value">{{ supplier.name }}</div>
+
+            <div class="detail-label">Email</div>
+            <div class="detail-value">
+                {% if supplier.email %}
+                    <a href="mailto:{{ supplier.email }}"><i class="fas fa-envelope" style="margin-right:6px;opacity:0.5;"></i>{{ supplier.email }}</a>
+                {% else %}
+                    <span style="color:var(--text-muted);">—</span>
+                {% endif %}
+            </div>
+
+            <div class="detail-label">Téléphone</div>
+            <div class="detail-value">
+                {% if supplier.phone %}
+                    <i class="fas fa-phone" style="margin-right:6px;opacity:0.5;"></i>{{ supplier.phone }}
+                {% else %}
+                    <span style="color:var(--text-muted);">—</span>
+                {% endif %}
+            </div>
+
+            <div class="detail-label">Adresse</div>
+            <div class="detail-value">
+                {% if supplier.address %}
+                    <i class="fas fa-map-marker-alt" style="margin-right:6px;opacity:0.5;"></i>{{ supplier.address }}
+                {% else %}
+                    <span style="color:var(--text-muted);">—</span>
+                {% endif %}
+            </div>
+
+            <div class="detail-label">Nombre de produits</div>
+            <div class="detail-value"><span class="badge badge-green">{{ supplier.products|length }}</span></div>
+        </div>
+    </div>
+
+    {% if supplier.products|length > 0 %}
+        <div class="card">
+            <div class="card-header">Produits de ce fournisseur</div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Catégorie</th>
+                        <th>Prix (TND)</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in supplier.products %}
+                        <tr>
+                            <td><a href="{{ path('product_show', {id: product.id}) }}">{{ product.name }}</a></td>
+                            <td><span class="badge badge-green">{{ product.category.name }}</span></td>
+                            <td><span class="price-tag">{{ product.price|number_format(3, '.', ' ') }}</span></td>
+                            <td>
+                                <span class="{{ product.stockQuantity < 10 ? 'stock-low' : 'stock-ok' }}">
+                                    {{ product.stockQuantity }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier produit — {{ product.name }}{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <h1><i class="fas fa-edit"></i> Modifier le produit</h1>
+    </div>
+
+    <div class="card">
+        {{ form_start(form) }}
+            <div class="form-group">
+                {{ form_label(form.name) }}
+                {{ form_widget(form.name) }}
+                {{ form_errors(form.name) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.description) }}
+                {{ form_widget(form.description) }}
+                {{ form_errors(form.description) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.price) }}
+                {{ form_widget(form.price) }}
+                {{ form_errors(form.price) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.stockQuantity) }}
+                {{ form_widget(form.stockQuantity) }}
+                {{ form_errors(form.stockQuantity) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.category) }}
+                {{ form_widget(form.category) }}
+                {{ form_errors(form.category) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.supplier) }}
+                {{ form_widget(form.supplier) }}
+                {{ form_errors(form.supplier) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.imageFile) }}
+                {% if product.image %}
+                    <div class="current-image">
+                        <img src="{{ asset('uploads/products/' ~ product.image) }}" alt="{{ product.name }}" class="img-thumbnail">
+                    </div>
+                {% endif %}
+                {{ form_widget(form.imageFile) }}
+                {{ form_errors(form.imageFile) }}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Mettre à jour</button>
+                <a href="{{ path('product_index') }}" class="btn btn-secondary"><i class="fas fa-times"></i> Annuler</a>
+            </div>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

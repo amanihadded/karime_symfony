@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégories{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <h1><i class="fas fa-layer-group"></i> Catégories</h1>
+        <a href="{{ path('category_new') }}" class="btn btn-primary"><i class="fas fa-plus"></i> Nouvelle catégorie</a>
+    </div>
+
+    <div class="table-wrapper">
+        {% if categories|length > 0 %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Image</th>
+                        <th>Nom</th>
+                        <th>Description</th>
+                        <th>Nb produits</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in categories %}
+                        <tr>
+                            <td>{{ category.id }}</td>
+                            <td>
+                                {% if category.image %}
+                                    <img src="{{ asset('uploads/categories/' ~ category.image) }}" alt="{{ category.name }}" class="img-table">
+                                {% else %}
+                                    <span class="img-placeholder"><i class="fas fa-image"></i></span>
+                                {% endif %}
+                            </td>
+                            <td><strong>{{ category.name }}</strong></td>
+                            <td>{{ category.description|default('—')|u.truncate(80, '...') }}</td>
+                            <td><span class="badge badge-green">{{ category.products|length }}</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <a href="{{ path('category_show', {id: category.id}) }}" class="btn btn-sm btn-secondary"><i class="fas fa-eye"></i> Voir</a>
+                                    <a href="{{ path('category_edit', {id: category.id}) }}" class="btn btn-sm btn-warning"><i class="fas fa-pen"></i> Modifier</a>
+                                    <form action="{{ path('category_delete', {id: category.id}) }}" method="post" onsubmit="return confirm('Supprimer cette catégorie ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ category.id) }}">
+                                        <button type="submit" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i> Supprimer</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="empty-state">
+                <p>Aucune catégorie trouvée. <a href="{{ path('category_new') }}">Créer la première catégorie</a>.</p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

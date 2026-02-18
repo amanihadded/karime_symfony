@@ -1,0 +1,149 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de Bord{% endblock %}
+
+{% block body %}
+    <div class="home-hero">
+        <h1>🌿 ParaPharma Bio</h1>
+        <p>Tableau de bord — Gestion de parapharmacie de produits cosmétiques biologiques en Tunisie.</p>
+    </div>
+
+    {# ── STAT CARDS ── #}
+    <div class="stats-grid">
+        <div class="stat-card stat-card--green">
+            <div class="stat-card-icon"><i class="fas fa-leaf"></i></div>
+            <div class="stat-card-body">
+                <span class="stat-card-number">{{ totalProducts }}</span>
+                <span class="stat-card-label">Produits</span>
+            </div>
+        </div>
+        <div class="stat-card stat-card--blue">
+            <div class="stat-card-icon"><i class="fas fa-layer-group"></i></div>
+            <div class="stat-card-body">
+                <span class="stat-card-number">{{ totalCategories }}</span>
+                <span class="stat-card-label">Catégories</span>
+            </div>
+        </div>
+        <div class="stat-card stat-card--purple">
+            <div class="stat-card-icon"><i class="fas fa-truck"></i></div>
+            <div class="stat-card-body">
+                <span class="stat-card-number">{{ totalSuppliers }}</span>
+                <span class="stat-card-label">Fournisseurs</span>
+            </div>
+        </div>
+        <div class="stat-card stat-card--gold">
+            <div class="stat-card-icon"><i class="fas fa-coins"></i></div>
+            <div class="stat-card-body">
+                <span class="stat-card-number">{{ totalStockValue|number_format(0, '.', ' ') }}</span>
+                <span class="stat-card-label">Valeur stock (TND)</span>
+            </div>
+        </div>
+    </div>
+
+    {# ── QUICK LINKS ── #}
+    <div class="home-cards">
+        <a href="{{ path('category_index') }}" class="home-card">
+            <span class="home-card-icon"><i class="fas fa-layer-group" style="color:#2E9B4E;"></i></span>
+            <h3>Catégories</h3>
+            <p>Organiser et gérer les catégories de produits cosmétiques biologiques.</p>
+        </a>
+
+        <a href="{{ path('product_index') }}" class="home-card">
+            <span class="home-card-icon"><i class="fas fa-leaf" style="color:#34D399;"></i></span>
+            <h3>Produits</h3>
+            <p>Consulter et gérer l'ensemble des produits disponibles en stock.</p>
+        </a>
+
+        <a href="{{ path('supplier_index') }}" class="home-card">
+            <span class="home-card-icon"><i class="fas fa-truck" style="color:#1B6B2E;"></i></span>
+            <h3>Fournisseurs</h3>
+            <p>Gérer les fournisseurs, leurs coordonnées et produits associés.</p>
+        </a>
+    </div>
+
+    {# ── TWO-COLUMN SECTION ── #}
+    <div class="dashboard-grid">
+        {# ── Latest Products ── #}
+        <div class="card">
+            <div class="card-header"><i class="fas fa-clock"></i> Derniers produits ajoutés</div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Catégorie</th>
+                        <th>Prix</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in latestProducts %}
+                        <tr>
+                            <td>
+                                <a href="{{ path('product_show', {id: product.id}) }}">
+                                    <strong>{{ product.name }}</strong>
+                                </a>
+                            </td>
+                            <td><span class="badge badge-green">{{ product.category.name }}</span></td>
+                            <td><span class="price-tag">{{ product.price|number_format(3, '.', ' ') }}</span></td>
+                            <td>
+                                <span class="{{ product.stockQuantity < 10 ? 'stock-low' : 'stock-ok' }}">
+                                    {{ product.stockQuantity }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {# ── Low Stock Alert ── #}
+        <div class="card">
+            <div class="card-header"><i class="fas fa-exclamation-triangle" style="color:#D97706;"></i> Alerte stock faible (&lt; 10)</div>
+            {% if lowStockProducts|length > 0 %}
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Stock</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in lowStockProducts %}
+                            <tr>
+                                <td>
+                                    <a href="{{ path('product_show', {id: product.id}) }}">
+                                        {{ product.name }}
+                                    </a>
+                                </td>
+                                <td><span class="stock-low"><i class="fas fa-arrow-down"></i> {{ product.stockQuantity }}</span></td>
+                                <td>
+                                    <a href="{{ path('product_edit', {id: product.id}) }}" class="btn btn-sm btn-warning">
+                                        <i class="fas fa-pen"></i> Modifier
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty-state" style="padding:30px;">
+                    <p><i class="fas fa-check-circle" style="color:#065F46;font-size:1.5rem;"></i><br>Tous les produits sont en stock suffisant.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {# ── CATEGORIES OVERVIEW ── #}
+    <div class="card" style="margin-bottom:48px;">
+        <div class="card-header"><i class="fas fa-chart-pie"></i> Répartition par catégorie</div>
+        <div class="categories-overview">
+            {% for category in categories %}
+                <a href="{{ path('category_show', {id: category.id}) }}" class="category-pill">
+                    <span class="category-pill-name">{{ category.name }}</span>
+                    <span class="category-pill-count">{{ category.products|length }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
